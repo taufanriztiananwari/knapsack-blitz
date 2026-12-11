@@ -1,0 +1,39 @@
+[1] brute force: 150 random cases (N<=16), 150 OK, 0 FAIL (1.19s)
+[1b] memo-recursion reference: 500 random cases, 500 OK, 0 FAIL (0.13s)
+    edge N=0: got=0 want=0 OK
+    edge N=0, W=0: got=0 want=0 OK
+    edge single item, W=0: got=0 want=0 OK
+    edge single item fits exactly: got=10 want=10 OK
+    edge single item does not fit: got=0 want=0 OK
+    edge zero-weight positive value, W=0: got=7 want=7 OK
+    edge zero-weight items + normal item: got=20 want=20 OK
+    edge zero-weight zero-value item: got=10 want=10 OK
+    edge zero-value item: got=10 want=10 OK
+    edge all items too heavy: got=0 want=0 OK
+    edge everything fits: got=6 want=6 OK
+    edge W huge, everything fits: got=6 want=6 OK
+    edge duplicate items: got=10 want=10 OK
+    edge classic small case: got=7 want=7 OK
+    edge textbook case (answer 220): got=220 want=220 OK
+    edge huge values: got=1000000000 want=1000000000 OK
+    edge huge weights, W huge: got=7 want=7 OK
+    edge 50 identical tiny items: got=25 want=25 OK
+    edge heavy low-value vs light high-value: got=100 want=100 OK
+    edge weight == value items: got=14 want=14 OK
+[2] edge cases: 20 cases, 20 OK
+[3] naive-DP reference: 60 medium cases, 60 OK, 0 FAIL (0.98s)
+[4] end-to-end: rc=0 stdout='220\n0\n0\n20\n7\n' expected='220\n0\n0\n20\n7\n' OK
+[4b] whitespace tolerance: rc=0 stdout='4\n0\n' OK
+[4c] empty input: rc=0 stdout=b'' OK
+[5] strategy cross-checks: MITM vs sparse, sparse vs B&B — OK
+[6] benchmarks (process_time, best of 3 runs where noted):
+    small-dp: n=100 W=2652 solver=0.019s naive-DP=0.033s speedup=1.7x
+    mid-dp: n=500 W=12914 solver=0.510s naive-DP=skipped (too slow to time fairly)
+    mitm-34: n=34 W=15922730 solver=0.259s
+    sparse-bigW: n=200 W=5088777 solver=0.310s
+    sparse-hugeW: n=14 W=120189 solver=0.000s naive-DP=0.128s speedup=3027.2x
+    many-smallW: n=2000 W=8693 solver=0.332s naive-DP=skipped (too slow to time fairly)
+    value-dp: n=300 W=8772960 solver=0.081s
+    dp_weight comprehension+binary-split=0.117s vs map(max)=0.240s (new is 2.06x faster)
+
+TOTAL FAILURES: 0
